@@ -57,11 +57,12 @@ a { color: inherit; text-decoration: none; }
 .profile-location, .about-scenario { color: var(--muted); }
 .work { scroll-margin-top: 20px; }
 .work-copy { min-width: 0; }
-.work-copy .work-description { max-width: 62ch; }
 .work h2 { margin: 0; font: inherit; }
 .work p { margin: 0; }
 .work-meta, .work-notes, .work-caption, .media-status { color: var(--muted); }
 .work .work-meta { margin-top: 4px; }
+.work-website { cursor: pointer; }
+.work-website:is(:hover, :focus-visible) { font-style: italic; }
 .work-notes { margin-top: 10px; }
 .work-notes summary {
   min-height: 28px;
@@ -364,7 +365,7 @@ a { color: inherit; text-decoration: none; }
   clip-path: inset(50%);
 }
 .portfolio .work h2 { line-height: 1.05; letter-spacing: -.025em; }
-.portfolio .work-description { margin-top: 12px; line-height: 1.4; max-width: 48ch; }
+.portfolio .work-description { margin-top: 12px; line-height: 1.4; color: var(--muted); }
 .portfolio .work figure { padding-bottom: clamp(44px, 6vw, 90px); }
 .about-text { line-height: 1.4; }
 
