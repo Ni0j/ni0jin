@@ -13,7 +13,7 @@ window.PUBLIC_UPDATES={
     id:'saga-mini-gems-5',title:'SAGA · 5th Mini Gems',project:'photoetching',personalUrl:'../?work=photoetching',
     start:'2026-12-05',end:'2027-01-09',dates:'5 Dec 2026 — 9 Jan 2027',location:'New York',
     url:'https://www.instagram.com/p/DfFSvZSDSj4/',
-    source:'https://sagaprints.com/5th-mini-gems-open-call/',images:[]
+    source:'https://sagaprints.com/exhibitions/',images:[]
   }],
   making:[]
 };

@@ -192,7 +192,7 @@ a { color: inherit; text-decoration: none; }
 .play-field .work:nth-of-type(5n + 5) { --offset: 60px; }
 .play-field .work figure { padding: 0; }
 .play-field .work-tools { gap: 4px 10px; }
-.play-field .work-exhibition { margin-top: 5px; color: var(--muted); font-size: .8em; }
+.play-field .work-exhibition { margin-top: 5px; font-size: .8em; }
 .play-field .work-legend { padding: 0; margin: 0; }
 .play-field .work-legend:not(:has(button:not([hidden]))) { display: none; }
 .play-field .work-play { min-height: 28px; color: var(--muted); }

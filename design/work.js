@@ -56,17 +56,17 @@ const selectedWork = [
     ]
   },
   {
-    id: 'knowaboutme',
-    title: 'knowaboutme.com',
-    media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
-  },
-  {
     ...existing['auto-obituary'],
     ratio: '3 / 2',
     media: [0, 1, 2, 5].map(index => ({
       ...existing['auto-obituary'].media[index],
       centered: index === 5
     }))
+  },
+  {
+    id: 'knowaboutme',
+    title: 'knowaboutme.com',
+    media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
   }
 ];
 
