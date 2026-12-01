@@ -15,7 +15,8 @@ const selectedWork = [
   {
     id: 'no-more-cmy',
     title: 'No More CMY',
-    subtitle: 'Motion poster, 2026',
+    subtitle: 'Website, Poster, 2026',
+    website: 'https://nomorecmy.de/',
     description: 'An open call for printed matter in black, white, and grey.',
     ratio: '4 / 3',
     media: [
@@ -96,7 +97,15 @@ function mountProject(project, index) {
   title.id = project.id + '-title';
   section.setAttribute('aria-labelledby', title.id);
   copy.append(title);
-  if (project.subtitle) copy.append(element('p', 'work-meta', project.subtitle));
+  if (project.subtitle) {
+    const meta = element('p', 'work-meta', project.subtitle);
+    if (project.website && project.subtitle.startsWith('Website')) {
+      const link = element('a', 'work-website', 'Website');
+      link.href = project.website;
+      meta.replaceChildren(link, project.subtitle.slice('Website'.length));
+    }
+    copy.append(meta);
+  }
   if (project.exhibition) {
     const event = project.exhibition;
     const state = window.publicEventState(event);

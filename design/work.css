@@ -431,3 +431,6 @@ a { color: inherit; text-decoration: none; }
   .portfolio .media-prev { cursor: url("assets/ascii/previous.svg") 2 7, w-resize; }
   .portfolio .media-next { cursor: url("assets/ascii/next.svg") 24 7, e-resize; }
 }
+
+.work-website { cursor: pointer; }
+.work-website:is(:hover, :focus-visible) { font-style: italic; }
