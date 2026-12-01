@@ -14,8 +14,8 @@ const menu = [
   },
   {
     id: 'visual-identity', number: 'II',
-    name: 'Turn an unexpected connection into a visual identity',
-    ingredients: 'A visual system for your project, developed into a book, a website, or both',
+    name: 'Give any product or service a high-end visual identity',
+    ingredients: 'A visual identity for your product or service, with a book or website as needed',
     price: '$3,200', timing: '10 working days',
     projects: ['echoes']
   },
