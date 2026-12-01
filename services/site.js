@@ -7,15 +7,15 @@
 const menu = [
   {
     id: 'fictional-worlds', number: 'I',
-    name: 'Give people evidence of your fictional world',
+    name: 'Give readers, players, and viewers evidence of your fictional world',
     ingredients: 'Invitations, records, objects from the story, digital archives',
     price: '$1,600', timing: '5 working days',
     projects: ['lost-horizon', 'devil-return']
   },
   {
     id: 'visual-identity', number: 'II',
-    name: 'Give an everyday thing a distinctive identity',
-    ingredients: 'Visual identity, publications, websites',
+    name: 'Turn an unexpected connection into a visual identity',
+    ingredients: 'A visual system for your project, developed into a book, a website, or both',
     price: '$3,200', timing: '10 working days',
     projects: ['echoes']
   },
