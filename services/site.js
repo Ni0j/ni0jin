@@ -14,8 +14,8 @@ const menu = [
   },
   {
     id: 'visual-identity', number: 'II',
-    name: 'Give any product or service a high-end visual identity',
-    ingredients: 'A visual identity for your product or service, with a book or website as needed',
+    name: 'Give your product or service a high-end identity',
+    ingredients: 'Visual identity, publications, websites',
     price: '$3,200', timing: '10 working days',
     projects: ['echoes']
   },
@@ -162,6 +162,26 @@ function addDeliverablesReveal(dish, name, ingredients) {
   path.setAttribute('pathLength', '1');
   svg.append(path);
   trigger.append(svg);
+  if (dish.id === 'visual-identity') {
+    // Keep the stroke attached to the deliverables when the title wraps.
+    svg.style.left = '0';
+    svg.style.top = '100%';
+    const connectDeliverables = () => {
+      const wordBounds = trigger.getBoundingClientRect();
+      const labelBounds = ingredients.getBoundingClientRect();
+      const width = wordBounds.width;
+      const endX = labelBounds.left + labelBounds.width / 2 - wordBounds.left;
+      const endY = labelBounds.top - wordBounds.bottom - 3;
+      if (width <= 0 || endY <= 0) return;
+      svg.setAttribute('viewBox', `0 0 ${width} ${endY}`);
+      svg.style.width = `${width}px`;
+      svg.style.height = `${endY}px`;
+      path.setAttribute('d', `M0 2 Q${width / 2} 6 ${width} 0 C${width + 10} ${endY * .65} ${endX} ${endY * .2} ${endX} ${endY}`);
+    };
+    const connectorObserver = new ResizeObserver(connectDeliverables);
+    connectorObserver.observe(trigger);
+    connectorObserver.observe(ingredients);
+  }
   let opened = false;
   const reveal = () => {
     if (opened) return;
