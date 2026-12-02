@@ -1,7 +1,7 @@
 @font-face { font-family: "Times Dot"; src: url("fonts/TimesDotBold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Times Dot"; src: url("fonts/TimesDotRom.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Times Dot"; src: url("fonts/TimesDotItalic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
-:root { color-scheme: light; --paper: #fff; --ink: #000; --edge: clamp(24px, 6vw, 96px); }
+:root { color-scheme: light; --paper: #E8E3D7; --ink: #000; --edge: clamp(24px, 6vw, 96px); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.25 "Times Dot", "Times New Roman", Times, serif; text-align: center; }
@@ -49,9 +49,7 @@ main { padding-bottom: 100px; }
 @keyframes text-resolve { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Keep the cloth still behind the scrolling page. */
 body { isolation: isolate; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: #e8e3d7 url("assets/bg.jpg") center / cover no-repeat; pointer-events: none; }
 
 .dish-number:is(:hover, :focus-visible) { font-style: normal; }
 
