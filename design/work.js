@@ -85,6 +85,7 @@ const selectedWork = [
     id: 'knowaboutme',
     title: 'knowaboutme.com',
     subtitle: 'Website, 2026',
+    website: 'https://niojin.com/',
     media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
   }
 ];
