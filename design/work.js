@@ -271,7 +271,7 @@ if (work.classList.contains('play-field')) {
   const studies = [
     ['jellyfish', 0, 'Jellyfish'],
     ['prototypes', 1, 'Asc11'],
-    ['photoetching', 0, 'Den Haag photo etching'],
+    ['photoetching', 0, existing.photoetching.title],
     ['music', 4, 'Tru'],
     ['prototypes', 0, 'Pre:no:post', 'https://ni0j.github.io/prenopost/'],
     ['music', 6, 'Klepto'],
