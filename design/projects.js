@@ -4,7 +4,7 @@ window.PROJECTS = [
     "id": "devil-return",
     "businessGroup": "identity",
     "outcome": "A comet’s return → a campaign",
-    "title": "DevilReturn",
+    "title": "“Devil” Return",
     "number": "01",
     "category": "type print",
     "year": "2024",
@@ -15,7 +15,7 @@ window.PROJECTS = [
       {
         "src": "assets/images--devilReturn--020.jpg",
         "type": "image",
-        "label": "DevilReturn",
+        "label": "“Devil” Return",
         "original": "images/devilReturn/020.jpg",
         "width": 1800,
         "height": 1208
@@ -23,7 +23,7 @@ window.PROJECTS = [
       {
         "src": "assets/images--devilReturn--010.jpg",
         "type": "image",
-        "label": "DevilReturn",
+        "label": "“Devil” Return",
         "original": "images/devilReturn/010.jpg",
         "width": 1800,
         "height": 1200
@@ -31,7 +31,7 @@ window.PROJECTS = [
       {
         "src": "assets/images--devilReturn--030.jpg",
         "type": "image",
-        "label": "DevilReturn",
+        "label": "“Devil” Return",
         "original": "images/devilReturn/030.jpg",
         "width": 1800,
         "height": 1200
