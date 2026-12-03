@@ -17,6 +17,7 @@ const selectedWork = [
     title: 'No More CMY',
     subtitle: 'Website, Poster, 2026',
     website: 'https://nomorecmy.de/',
+    description: 'Website and poster for a new nonprofit collecting work in black, white, and gray. I designed the site around an initial collection of more than 10 works, and the collection has continued to grow since launch. The poster was shared across multiple social media platforms.',
     ratio: '4 / 3',
     media: [
       film('../newwoorklist/nomorecmy_web.mp4', 'No More CMY site recording', 'work-media/no-more-cmy.jpg'),
@@ -26,6 +27,7 @@ const selectedWork = [
   {
     ...existing['devil-return'],
     subtitle: 'Invitation Flyer, Envelope, Tickets, 2024',
+    description: 'Invitation for a private stargazing event, sent to everyone on the guest list. The featured star’s nickname, “Devil,” inspired the design’s elegant, mysterious tone.',
     media: [
       still('work-media/devilreturns-posters.jpg', 'Invitation flyer'),
       still('work-media/devilreturns-ticket.jpg', 'Ticket and envelope')
@@ -35,6 +37,7 @@ const selectedWork = [
     ...existing.pcell,
     title: 'pcell.otf',
     subtitle: 'Typeface, 2025',
+    description: 'Self-initiated typeface inspired by mechanical cells. The letterforms look as though they’ve grown wild, even though their growth follows a fixed set of rules.',
     ratio: '3 / 2',
     media: [
       still('work-media/pcell-specimen.jpg', 'Typeface specimen'),
@@ -44,18 +47,21 @@ const selectedWork = [
   {
     ...selectWork('re', 'RE:', [still('assets/images--re--010.jpg', 'Editorial system')]),
     subtitle: 'Editorial Identity, Motion, 2025',
+    description: 'Visual identity for the first issue of a magazine about rethinking familiar ideas. In the motion graphics, organic forms break apart into cells and come back together as one. The issue’s imagery follows the same principle, breaking down into particles.'
   },
   {
     ...selectWork('lost-horizon', 'the [Lost H]orizon', [
       still('assets/images--the_Lost_Horizon--010.jpg', 'Physical dossier')
     ]),
     subtitle: 'Publication, Interactive Website, 2024',
+    description: 'Dossier on how people in different fields understand reality. Readers can find the password hidden in the files and use it to enter the project’s admin site.',
     website: 'https://ni0j.github.io/theLostHorizon/'
   },
   {
     ...existing.echoes,
     title: '井與符 Echoes of the Past',
     subtitle: 'Publication, 2024',
+    description: 'Book about NYC manhole covers as fulu, protective talismans used to seal and guard. Cast-iron covers serve a similar purpose. They seal off the world beneath the street, protecting the infrastructure below and the people passing above.',
     website: undefined,
     media: [
       still('../newwoorklist/animation_fulu_newnew.gif', 'Animated book preview'),
@@ -66,6 +72,7 @@ const selectedWork = [
   {
     ...existing['auto-obituary'],
     subtitle: 'Artist Book, 2025',
+    description: '遺書 collects fourteen songs たなか released as ぼくのりりっくのぼうよみ, a name he retired with his January 29, 2019 performance 葬式. I bound the book by hand so the folds rise in steps, giving shape to the way a thought forms over time.',
     showings: [
       {
         name: 'Bonjour Art Book Fair, Shanghai',
@@ -85,6 +92,7 @@ const selectedWork = [
     id: 'knowaboutme',
     title: 'knowaboutme.com',
     subtitle: 'Website, 2026',
+    description: 'Website design and creative coding for my personal site. I share it with people who want to get to know me and my work.',
     media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
   }
 ];
@@ -129,6 +137,7 @@ function mountProject(project, index) {
     }
   }
   if (meta) copy.append(meta);
+  if (project.description) copy.append(element('p', 'work-description', project.description));
   if (project.showings) {
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
     for (const showing of project.showings) {
