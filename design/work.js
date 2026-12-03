@@ -59,7 +59,7 @@ const selectedWork = [
     subtitle: 'Publication, 2024',
     website: undefined,
     media: [
-      still('../newwoorklist/animation_fulu.gif', 'Animated book preview'),
+      still('../newwoorklist/animation_fulu_new.gif', 'Animated book preview'),
       still('work-media/echoes-proof.jpg', 'Publication proof'),
       still('work-media/echoes-spread.jpg', 'Publication spread')
     ]
