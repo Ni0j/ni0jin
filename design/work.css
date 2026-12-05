@@ -459,6 +459,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
+  :is(.work-page, .about-page, .play-page) {
+    cursor: url("assets/ascii/about-arrow.svg") 2 2, auto;
+  }
+  :is(.work-page, .about-page, .play-page) a[href] { cursor: pointer; }
+  :is(.work-page, .about-page, .play-page) p { cursor: text; }
   .profile-edit-revision, .profile-edit-revision * { cursor: pointer; }
   .portfolio .media-prev { cursor: url("assets/ascii/previous.svg") 2 7, w-resize; }
   .portfolio .media-next { cursor: url("assets/ascii/next.svg") 24 7, e-resize; }
