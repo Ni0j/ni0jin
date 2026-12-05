@@ -420,26 +420,29 @@ a { color: inherit; text-decoration: none; }
 .portrait-caption-space, .portrait-caption-typed { grid-area: 1 / 1; }
 .portrait-caption-space { visibility: hidden; }
 
-.about-contact a {
-  display: grid;
+.profile-services { display: inline-grid; vertical-align: top; }
+
+.about-contact a { display: grid; }
+.about-contact a,
+.profile-services {
   max-width: 100%;
   overflow: hidden;
   perspective: 260px;
 }
-.about-contact a span {
+:is(.about-contact a, .profile-services) span {
   grid-area: 1 / 1;
   backface-visibility: hidden;
   transition: transform .36s cubic-bezier(.22,.8,.25,1);
 }
-.about-contact a span:last-child {
+:is(.about-contact a, .profile-services) span:last-child {
   transform-origin: top;
   transform: translateY(105%) rotateX(-70deg);
 }
-.about-contact a:is(:hover, :focus-visible) span:first-child {
+:is(.about-contact a, .profile-services):is(:hover, :focus-visible) span:first-child {
   transform-origin: bottom;
   transform: translateY(-105%) rotateX(70deg);
 }
-.about-contact a:is(:hover, :focus-visible) span:last-child { transform: none; }
+:is(.about-contact a, .profile-services):is(:hover, :focus-visible) span:last-child { transform: none; }
 
 @media (max-width: 767px) {
   .about-portrait-frame { width: 64px; }
@@ -452,7 +455,7 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .about-portrait-frame img,
   .about-portrait-frame::after,
-  .about-contact a span { transition: none; }
+  :is(.about-contact a, .profile-services) span { transition: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
