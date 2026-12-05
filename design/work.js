@@ -239,7 +239,7 @@ function mountProject(project, index) {
 
   if (media.length > 1) {
     for (const [direction, label] of [[-1, 'Previous'], [1, 'Next']]) {
-      const button = element('button', direction < 0 ? 'media-zone media-prev' : 'media-zone media-next', direction < 0 ? '<---' : '--->');
+      const button = element('button', direction < 0 ? 'media-zone media-prev' : 'media-zone media-next');
       button.type = 'button';
       button.setAttribute('aria-label', label + ' media for ' + project.title);
       button.addEventListener('click', () => show(direction));

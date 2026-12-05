@@ -67,7 +67,6 @@ a { color: inherit; text-decoration: none; }
 .work p { margin: 0; }
 .work-meta, .work-notes, .work-caption, .media-status { color: var(--muted); }
 .work .work-meta { margin-top: 4px; }
-.work-website { cursor: pointer; }
 .work-website:is(:hover, :focus-visible) { font-style: italic; }
 .work-notes { margin-top: 10px; }
 .work-notes summary {
@@ -79,7 +78,6 @@ a { color: inherit; text-decoration: none; }
 .work-notes summary::before { content: '↓'; margin-right: 7px; }
 .work-notes[open] summary::before { content: '↑'; }
 .work-notes summary:hover, .work-notes[open] summary { color: var(--ink); }
-.work .work-description { margin-top: 5px; }
 .work figure {
   margin: 0;
   min-width: 0;
@@ -368,7 +366,6 @@ a { color: inherit; text-decoration: none; }
   clip-path: inset(50%);
 }
 .portfolio .work h2 { line-height: 1.05; letter-spacing: -.025em; }
-.portfolio .work-description { margin-top: 12px; line-height: 1.4; color: var(--muted); }
 .portfolio .work figure { padding-bottom: clamp(44px, 6vw, 90px); }
 .about-text { line-height: 1.4; }
 
@@ -458,13 +455,86 @@ a { color: inherit; text-decoration: none; }
   :is(.about-contact a, .profile-services) span { transition: none; }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :is(.work-page, .about-page, .play-page) {
-    cursor: url("assets/ascii/about-arrow.svg") 2 2, auto;
-  }
-  :is(.work-page, .about-page, .play-page) a[href] { cursor: pointer; }
-  :is(.work-page, .about-page, .play-page) p { cursor: text; }
-  .profile-edit-revision, .profile-edit-revision * { cursor: pointer; }
-  .portfolio .media-prev { cursor: url("assets/ascii/previous.svg") 2 7, w-resize; }
-  .portfolio .media-next { cursor: url("assets/ascii/next.svg") 24 7, e-resize; }
+
+.portfolio .media-zone::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  width: 32px;
+  height: 32px;
+  background: url("assets/cursors/turn-hand.svg?v=2") center / contain no-repeat;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+.portfolio .media-prev::after { left: 8px; }
+.portfolio .media-next::after { right: 8px; transform: translateY(-50%) scaleX(-1); }
+.portfolio .media-zone:focus-visible::after,
+html:not(:has(.has-reading-cursor)) .portfolio .media-zone:hover::after { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .portfolio .media-zone::after { opacity: 1; }
+}
+
+.reading-cursor, .reading-ink {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+.reading-cursor { width: 34px; height: 34px; z-index: 1001; }
+.reading-cursor img { position: absolute; width: 100%; height: 100%; max-width: none; }
+.reading-cursor:not([data-mode="pencil"]) .cursor-pencil,
+.reading-cursor:not([data-mode="hammer"]) .cursor-hammer,
+.reading-cursor:not([data-mode="arrow"]) .cursor-arrow,
+.reading-cursor:not([data-mode="link"]) :is(.cursor-lens, .cursor-lens-view),
+.reading-cursor:not([data-mode="previous"]):not([data-mode="next"]) .cursor-hand { display: none; }
+.cursor-pencil {
+  left: -3px;
+  top: -25px;
+  transform-origin: 3px 25px;
+  transform: rotate(86deg) scale(.9);
+}
+.cursor-arrow { left: -4px; top: -3px; }
+.cursor-hammer {
+  left: -8px;
+  top: -8px;
+  transform-origin: 8px 8px;
+  transform: scale(.7);
+}
+.reading-cursor .cursor-lens { left: -17px; top: -17px; width: 44px; height: 44px; }
+.cursor-lens-view {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  clip-path: circle(15px);
+  background: var(--page);
+}
+.cursor-lens-content {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.cursor-hand { left: -18px; top: -14px; }
+.reading-cursor[data-mode="next"] .cursor-hand { transform: scaleX(-1); }
+.reading-cursor[data-pressed] .cursor-hand { rotate: -12deg; }
+.reading-cursor[data-mode="next"][data-pressed] .cursor-hand { rotate: 12deg; }
+
+.reading-ink { width: 100%; height: 100%; }
+.reading-ink polyline {
+  fill: none;
+  stroke: var(--mark-color);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px #171717);
+}
+.reading-ink circle { fill: var(--mark-color); filter: drop-shadow(0 0 1px #171717); }
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root, body, body * { cursor: url("assets/cursors/arrow.svg") 4 3, default; }
+
+  .has-reading-cursor.cursor-visible,
+  .has-reading-cursor.cursor-visible * { cursor: none !important; }
 }
