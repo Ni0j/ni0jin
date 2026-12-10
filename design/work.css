@@ -468,10 +468,9 @@ a { color: inherit; text-decoration: none; }
 }
 .portfolio .media-prev::after { left: 8px; }
 .portfolio .media-next::after { right: 8px; transform: translateY(-50%) scaleX(-1); }
-.portfolio .media-zone:focus-visible::after,
-html:not(:has(.has-reading-cursor)) .portfolio .media-zone:hover::after { opacity: 1; }
-@media (hover: none), (pointer: coarse) {
-  .portfolio .media-zone::after { opacity: 1; }
+.portfolio .media-zone:focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(:has(.has-reading-cursor)) .portfolio .media-zone:hover::after { opacity: 1; }
 }
 
 .reading-cursor, .reading-ink {
