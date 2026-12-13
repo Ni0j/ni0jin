@@ -1,6 +1,5 @@
 (() => {
   const mouse = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  if (!mouse.matches) return;
 
   const assets = new URL('assets/cursors/', document.currentScript.src);
   const cursor = document.createElement('div');
@@ -30,7 +29,6 @@
   ink.setAttribute('aria-hidden', 'true');
   ink.append(pageMarks);
   document.body.append(ink, cursor);
-  document.body.classList.add('has-reading-cursor');
 
   const writingArea = '.work-page .profile, .about-page .about-layout';
   const textEntry = 'input:is(:not([type]), [type="text"], [type="email"], [type="search"], [type="tel"], [type="url"], [type="password"], [type="number"]), textarea, [contenteditable]:not([contenteditable="false"])';
@@ -52,6 +50,19 @@
   ];
   const markColors = ['#c2817b', '#c6a176', '#90a6bb', '#a4ae82', '#b6aea1'];
   let markColorIndex = 0;
+  let enabled;
+
+  function syncPersonality() {
+    enabled = mouse.matches && document.documentElement.dataset.personality === 'more';
+    document.body.classList.toggle('has-reading-cursor', enabled);
+    if (enabled) return;
+
+    hide();
+    pageMarks.replaceChildren();
+    lensSource = undefined;
+    lensPairs = [];
+    lensContent.replaceChildren();
+  }
 
   function isOverText(target, x, y) {
     const caret = document.caretPositionFromPoint?.(x, y) || document.caretRangeFromPoint?.(x, y);
@@ -114,7 +125,7 @@
 
   function render() {
     frame = 0;
-    if (!pointer) return;
+    if (!enabled || !pointer) return;
     const { x, y } = pointer;
     const target = document.elementFromPoint(x, y);
     const mode = target && (stroke ? 'pencil' : cursorMode(target, x, y));
@@ -150,7 +161,7 @@
   }
 
   document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (!enabled || event.pointerType !== 'mouse') return;
     pointer = { x: event.clientX, y: event.clientY };
     if (stroke && !event.target.closest(writingArea)) endStroke();
     if (stroke && event.pointerId === stroke.id) {
@@ -166,7 +177,7 @@
   });
 
   document.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (!enabled || event.pointerType !== 'mouse' || event.button !== 0) return;
     pointer = { x: event.clientX, y: event.clientY };
     schedule();
     if (event.target.closest('.media-zone')) cursor.setAttribute('data-pressed', '');
@@ -186,7 +197,7 @@
   }, { passive: false });
 
   document.addEventListener('dblclick', event => {
-    if (!event.target.closest(writingArea) || event.target.closest(actionable) || event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!enabled || !event.target.closest(writingArea) || event.target.closest(actionable) || event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return;
     markColorIndex = (markColorIndex + 1) % markColors.length;
   });
 
@@ -216,7 +227,10 @@
   });
   document.addEventListener('scroll', positionMarks, { capture: true, passive: true });
   window.addEventListener('resize', positionMarks);
+  document.addEventListener('personalitychange', syncPersonality);
+  mouse.addEventListener('change', syncPersonality);
   const layout = document.querySelector('main');
   if (layout) new ResizeObserver(positionMarks).observe(layout);
+  syncPersonality();
   positionMarks();
 })();

@@ -20,8 +20,13 @@ const selectedWork = [
     ratio: '4 / 3',
     media: [
       film('../newwoorklist/nomorecmy_web.mp4', 'No More CMY site recording', 'work-media/no-more-cmy.jpg'),
-      film('../newwoorklist/poster_motion2.mp4', 'Open call motion poster', 'work-media/no-more-cmy-poster.jpg')
+      film('../newwoorklist/poster_motion2.mp4', 'Open call motion poster', 'work-media/no-more-cmy-poster.jpg'),
+      still('work-media/no-more-cmy-static-poster.jpg', 'Open call poster: Printed Matter in Black, White & Grey')
     ]
+  },
+  {
+    ...selectWork('re', 'RE:', [still('assets/images--re--010.jpg', 'Editorial system')]),
+    subtitle: 'Editorial Identity, Motion, 2025',
   },
   {
     ...existing['devil-return'],
@@ -30,27 +35,6 @@ const selectedWork = [
       still('work-media/devilreturns-posters.jpg', 'Invitation flyer'),
       still('work-media/devilreturns-ticket.jpg', 'Ticket and envelope')
     ]
-  },
-  {
-    ...existing.pcell,
-    title: 'pcell.otf',
-    subtitle: 'Typeface, 2025',
-    ratio: '3 / 2',
-    media: [
-      film('../prototype/assets/video/pcell-full.mp4', 'Responsive point cloud', 'work-media/pcell-gesture.jpg'),
-      still('work-media/pcell-specimen.jpg', 'Typeface specimen')
-    ]
-  },
-  {
-    ...selectWork('re', 'RE:', [still('assets/images--re--010.jpg', 'Editorial system')]),
-    subtitle: 'Editorial Identity, Motion, 2025',
-  },
-  {
-    ...selectWork('lost-horizon', 'the [Lost H]orizon', [
-      still('assets/images--the_Lost_Horizon--010.jpg', 'Physical dossier')
-    ]),
-    subtitle: 'Publication, Interactive Website, 2024',
-    website: 'https://ni0j.github.io/theLostHorizon/'
   },
   {
     ...existing.echoes,
@@ -80,6 +64,23 @@ const selectedWork = [
       ...existing['auto-obituary'].media[index],
       centered: index === 5
     }))
+  },
+  {
+    ...selectWork('lost-horizon', 'the [Lost H]orizon', [
+      still('assets/images--the_Lost_Horizon--010.jpg', 'Physical dossier')
+    ]),
+    subtitle: 'Publication, Interactive Website, 2024',
+    website: 'https://ni0j.github.io/theLostHorizon/'
+  },
+  {
+    ...existing.pcell,
+    title: 'pcell.otf',
+    subtitle: 'Typeface, 2025',
+    ratio: '3 / 2',
+    media: [
+      film('../prototype/assets/video/pcell-full.mp4', 'Responsive point cloud', 'work-media/pcell-gesture.jpg'),
+      still('work-media/pcell-specimen.jpg', 'Typeface specimen')
+    ]
   },
   {
     id: 'knowaboutme',
@@ -158,34 +159,13 @@ function mountProject(project, index) {
   const tools = element('figcaption', 'work-tools');
   const status = element('span', 'media-announcement');
   status.setAttribute('aria-live', 'polite');
-  const play = element('button', 'work-play', 'Play');
-  play.type = 'button';
-  play.hidden = true;
-  play.addEventListener('click', async () => {
-    const video = stage.querySelector('video');
-    if (!video) return;
-    video.controls = true;
-    try {
-      await video.play();
-      if (stage.contains(video)) {
-        video.focus({ preventScroll: true });
-        play.hidden = true;
-      }
-    } catch {
-      if (stage.contains(video)) video.focus({ preventScroll: true });
-    }
-  });
-  const legend = element('div', 'work-legend');
-  legend.append(play);
   tools.append(copy);
-  if (isPlay) tools.append(legend);
   figure.append(stage, tools, status);
   section.append(figure);
 
   const media = [...new Map(project.media.map(asset => [asset.src, asset])).values()];
   if (!media.length) {
     stage.append(element('p', 'media-status', 'Documentation coming soon.'));
-    legend.hidden = true;
     return section;
   }
 
@@ -203,9 +183,6 @@ function mountProject(project, index) {
       node.defaultMuted = true;
       node.playsInline = true;
       node.loop = !isPlay;
-      node.addEventListener('playing', () => { play.textContent = 'Video controls'; });
-      node.addEventListener('pause', () => { if (stage.contains(node)) play.textContent = 'Play'; });
-      node.addEventListener('ended', () => { play.textContent = 'Replay'; });
       node.preload = 'none';
       if (asset.poster) node.poster = asset.poster;
       node.setAttribute('aria-label', label);
@@ -217,7 +194,6 @@ function mountProject(project, index) {
       if (stage.contains(node)) {
         if (isVideo) videoViewport.unobserve(node);
         node.replaceWith(element('p', 'media-status', 'This media could not load.'));
-        play.hidden = true;
       }
     }, { once: true });
     const previousVideo = stage.querySelector('video');
@@ -232,8 +208,6 @@ function mountProject(project, index) {
     }
     node.src = asset.src;
     status.textContent = media.length > 1 ? label + ', item ' + (current + 1) + ' of ' + media.length : '';
-    play.textContent = 'Play';
-    play.hidden = !isVideo;
     if (isVideo) videoViewport.observe(node);
   }
 

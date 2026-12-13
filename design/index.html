@@ -8,29 +8,37 @@
   <link rel="canonical" href="https://niojin.com/design/">
   <link rel="icon" href="../favicon.png">
   <link rel="preload" href="work-media/no-more-cmy.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="work.css?v=68">
+  <script src="personality.js?v=12"></script>
+  <link rel="stylesheet" href="work.css?v=89">
   <script defer src="projects.js?v=5"></script>
-  <script defer src="work.js?v=41"></script>
-  <script defer src="reading-cursor.js?v=20"></script>
+  <script defer src="work.js?v=42"></script>
 </head>
 <body class="work-page">
   <header class="site-bar">
-    <h1><a href="index.html">Nio Jin</a></h1>
+    <div class="site-identity">
+      <h1><a href="index.html">Nio Jin</a></h1>
+    </div>
     <nav aria-label="Main">
       <a href="index.html" aria-current="page">Work</a>
       <a href="play/index.html">Bite</a>
       <a href="about/index.html">About</a>
-      <a href="mailto:niojin.noi@gmail.com?subject=Resume%20request">Resume</a>
+      <button class="addon-toggle" type="button" aria-pressed="false">Add on</button>
     </nav>
   </header>
   <main class="portfolio">
-    <aside class="profile" aria-label="About Nio Jin">
-      <p>Nio is <span class="profile-edit"><span class="profile-edit-original" aria-hidden="true" tabindex="-1">an alien</span><button type="button" class="profile-edit-revision" aria-label="a human, breakable block"><span>a human</span><span class="profile-cracks" aria-hidden="true"><span>/</span><span>\/</span><span>\/\</span></span></button><span class="profile-edit-status" aria-live="polite"></span></span> taking a trip on earth by starting from scratch.</p>
-      <p>Fresh out of school, Nio got hired by an <em>AI startup</em> on contract for her <em>aesthetic and motion skills</em>. She ended up being asked to <em>do things she’d never done before</em>, and she still nailed it. She is currently a <em>tech support and participant at Perception Lab</em> where they have PhD researches on visual perception and doing experiments. She also works part-time as an <em>Art Director</em> with a small, fully remote game studio with team members across China, Sweden, and the US, on <em>a game project for a fashion brand</em> currently in stealth&nbsp;mode.</p>
-      <p><a class="work-website profile-services" href="https://niojin.com/services/" target="_blank" rel="noopener" aria-label="how can i help"><span aria-hidden="true">how can i help</span><span aria-hidden="true">available for freelance work</span></a></p>
-      <p class="profile-location">Based in New York Metro.<br>Open to relocation.</p>
+    <aside class="profile" aria-label="Introduction" data-editor-copy>
+      <div data-editor-draft data-minimal>
+        <p><span data-copy-keep="intro-name">Nio Jin is</span> a designer and art director. She starts by asking what a project needs and develops the visual approach from there.</p>
+        <p>At an <span data-copy-keep="startup">AI startup</span>, Nio worked in visual design and motion and saw where automation still relies on a designer’s judgment. At <span data-copy-keep="lab">Perception Lab</span>, she supports and takes part in <span data-copy-keep="perception">visual perception</span> experiments. She also art directs a game in collaboration with a <span data-copy-keep="brand">fashion brand</span>, with a public reveal expected in spring 2027.</p>
+      </div>
+      <div data-editor-draft data-personal>
+        <p><span data-copy-keep="intro-name">Nio Jin is</span> <span class="profile-edit"><span class="profile-edit-original" aria-hidden="true" tabindex="-1">an alien</span><button type="button" class="profile-edit-revision" aria-label="a human, breakable block"><span>a human</span><span class="profile-cracks" aria-hidden="true"><span>/</span><span>\/</span><span>\/\</span></span></button><span class="profile-edit-status" aria-live="polite"></span></span> taking a trip on earth by starting from scratch.</p>
+        <p>Fresh out of school, Nio got hired by an <em><span data-copy-keep="startup">AI startup</span></em> on contract for her <em>aesthetic and motion skills</em>. She ended up being asked to <em>do things she’d never done before</em>, and she still nailed it. She is currently a <em>tech support and participant at <span data-copy-keep="lab">Perception Lab</span></em> where they have PhD researches on <span data-copy-keep="perception">visual perception</span> and doing experiments. She also works part-time as an <em>Art Director</em> with a small, fully remote game studio with team members across China, Sweden, and the US, on <em>a game project for a <span data-copy-keep="brand">fashion brand</span></em> currently in stealth&nbsp;mode.</p>
+      </div>
+      <p data-copy-static><a class="work-website" href="https://niojin.com/services/" target="_blank" rel="noopener">Available for freelance work</a></p>
+      <p class="profile-location" data-copy-static>Based in the New York metro area.<br>Open to relocation.</p>
     </aside>
-    <section id="work" aria-label="Selected work">
+    <section id="work" aria-label="Selected work" tabindex="0">
       <noscript><p>Enable JavaScript to browse the work and switch between images and videos.</p></noscript>
     </section>
   </main>
