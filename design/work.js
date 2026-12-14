@@ -386,11 +386,25 @@ const linkedProject = fragmentProject || queryProject;
 if (linkedProject) {
   const section = document.getElementById(linkedProject);
   if (section?.parentElement === work) {
-    section.scrollIntoView();
+    const scrollToProject = () => {
+      if (!work.matches('.portfolio > #work')) {
+        section.scrollIntoView();
+      } else if (matchMedia('(min-width: 768px)').matches) {
+        window.scrollTo(0, 0);
+        const top = section.getBoundingClientRect().top - work.getBoundingClientRect().top;
+        work.scrollTop += top - 20;
+      } else {
+        const header = document.querySelector('.site-bar');
+        section.style.setProperty('--work-header-offset', header.offsetHeight + 'px');
+        section.scrollIntoView();
+      }
+    };
+    if (work.matches('.portfolio > #work')) history.scrollRestoration = 'manual';
+    scrollToProject();
     // A reload can restore the previous scroll position after this script runs.
     window.addEventListener('pageshow', event => {
       if (event.persisted || location.hash.slice(1) !== fragmentProject) return;
-      requestAnimationFrame(() => section.scrollIntoView());
+      requestAnimationFrame(scrollToProject);
     }, { once: true });
   } else if (linkedProject === queryProject && Object.hasOwn(existing, linkedProject)) location.replace('../name/' + location.search + location.hash);
 }

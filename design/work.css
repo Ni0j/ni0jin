@@ -110,7 +110,7 @@ a { color: inherit; text-decoration: none; }
 }
 .profile p + p { margin-top: 1.25em; }
 .profile-location, .about-scenario { color: var(--muted); }
-.work { scroll-margin-top: 20px; }
+.work { scroll-margin-top: calc(20px + var(--work-header-offset, 0px)); }
 .work-copy { min-width: 0; }
 .work h2 { margin: 0; font: inherit; }
 .work p { margin: 0; }
@@ -187,6 +187,12 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 767px) {
+  .work-page > .site-bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--page);
+  }
   .site-bar nav { gap: clamp(8px, 3vw, 15px); }
   .portfolio { grid-template-columns: minmax(0, 1fr); }
   .profile { padding-bottom: 26px; }
