@@ -1,6 +1,12 @@
 const still = (src, label) => ({ src, label, type: 'image' });
 const film = (src, label, poster) => ({ src, label, poster, type: 'video' });
 const existing = Object.fromEntries(window.PROJECTS.map(project => [project.id, project]));
+existing.knowaboutme = {
+  id: 'knowaboutme',
+  title: 'knowaboutme.com',
+  website: 'https://niojin.com/',
+  media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
+};
 
 function selectWork(id, title, lead = [], ratio) {
   const project = existing[id];
@@ -83,11 +89,9 @@ const selectedWork = [
     ]
   },
   {
-    id: 'knowaboutme',
-    title: 'knowaboutme.com',
-    subtitle: 'Website, 2026',
-    website: 'https://niojin.com/',
-    media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
+    ...existing['the-one'],
+    subtitle: 'Publication, 2026',
+    media: existing['the-one'].media.filter(asset => asset.type === 'image')
   }
 ];
 
@@ -109,13 +113,19 @@ const videoViewport = new IntersectionObserver(entries => {
   }
 }, { threshold: 0.2 });
 
-function mountProject(project, index) {
+function mountProject(project, index, linkToSection = false) {
   const section = element('article', 'work');
   section.id = project.id;
   const copy = element('div', 'work-copy');
   const title = element('h2', null, project.title);
   title.id = project.id + '-title';
   section.setAttribute('aria-labelledby', title.id);
+  if (linkToSection) {
+    const permalink = element('a', 'work-permalink', '#');
+    permalink.href = '#' + project.id;
+    permalink.setAttribute('aria-label', 'Link to ' + project.title);
+    title.append(' ', permalink);
+  }
   copy.append(title);
   const meta = project.subtitle && element('p', 'work-meta', project.subtitle);
   if (project.website) {
@@ -127,7 +137,7 @@ function mountProject(project, index) {
     if (start >= 0) {
       meta.replaceChildren(project.subtitle.slice(0, start), link, project.subtitle.slice(start + label.length));
     } else {
-      title.replaceChildren(link);
+      title.firstChild.replaceWith(link);
     }
   }
   if (meta) copy.append(meta);
@@ -242,7 +252,7 @@ if (work.classList.contains('play-field')) {
     ['prototypes', 0, 'Pre:no:post', 'https://ni0j.github.io/prenopost/'],
     ['music', 6, 'Klepto'],
     ['music', 0, 'GALA'],
-    ['the-one', 1, 'The One'],
+    ['knowaboutme', 0, existing.knowaboutme.title, existing.knowaboutme.website],
     ['music', 7, 'Deep Learning'],
     ['music', 1, 'Zombie'],
     ['music', 3, 'KOCAINE CASTLE'],
@@ -306,7 +316,7 @@ if (work.classList.contains('play-field')) {
   });
   viewport.addEventListener('dragstart', event => event.preventDefault());
 } else {
-  work.append(...selectedWork.map(mountProject));
+  work.append(...selectedWork.map((project, index) => mountProject(project, index, true)));
 }
 
 const profileEdit = document.querySelector('.profile-edit');
@@ -376,9 +386,17 @@ if (profileEdit) {
   });
 }
 
-const linkedProject = new URLSearchParams(location.search).get('project');
+const fragmentProject = location.hash.slice(1);
+const queryProject = new URLSearchParams(location.search).get('project');
+const linkedProject = fragmentProject || queryProject;
 if (linkedProject) {
   const section = document.getElementById(linkedProject);
-  if (section?.parentElement === work) section.scrollIntoView();
-  else if (existing[linkedProject]) location.replace('../name/' + location.search + location.hash);
+  if (section?.parentElement === work) {
+    section.scrollIntoView();
+    // A reload can restore the previous scroll position after this script runs.
+    window.addEventListener('pageshow', event => {
+      if (event.persisted || location.hash.slice(1) !== fragmentProject) return;
+      requestAnimationFrame(() => section.scrollIntoView());
+    }, { once: true });
+  } else if (linkedProject === queryProject && Object.hasOwn(existing, linkedProject)) location.replace('../name/' + location.search + location.hash);
 }
