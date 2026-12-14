@@ -113,19 +113,13 @@ const videoViewport = new IntersectionObserver(entries => {
   }
 }, { threshold: 0.2 });
 
-function mountProject(project, index, linkToSection = false) {
+function mountProject(project, index) {
   const section = element('article', 'work');
   section.id = project.id;
   const copy = element('div', 'work-copy');
   const title = element('h2', null, project.title);
   title.id = project.id + '-title';
   section.setAttribute('aria-labelledby', title.id);
-  if (linkToSection) {
-    const permalink = element('a', 'work-permalink', '#');
-    permalink.href = '#' + project.id;
-    permalink.setAttribute('aria-label', 'Link to ' + project.title);
-    title.append(' ', permalink);
-  }
   copy.append(title);
   const meta = project.subtitle && element('p', 'work-meta', project.subtitle);
   if (project.website) {
@@ -316,7 +310,7 @@ if (work.classList.contains('play-field')) {
   });
   viewport.addEventListener('dragstart', event => event.preventDefault());
 } else {
-  work.append(...selectedWork.map((project, index) => mountProject(project, index, true)));
+  work.append(...selectedWork.map(mountProject));
 }
 
 const profileEdit = document.querySelector('.profile-edit');

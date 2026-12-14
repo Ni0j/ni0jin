@@ -113,8 +113,6 @@ a { color: inherit; text-decoration: none; }
 .work { scroll-margin-top: 20px; }
 .work-copy { min-width: 0; }
 .work h2 { margin: 0; font: inherit; }
-.work-permalink { color: var(--muted); padding-inline: 4px; }
-.work-permalink:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; }
 .work p { margin: 0; }
 .work-meta, .work-notes, .work-caption, .media-status { color: var(--muted); }
 .work .work-meta { margin-top: 4px; }
