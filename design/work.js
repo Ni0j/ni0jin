@@ -84,8 +84,8 @@ const selectedWork = [
     subtitle: 'Typeface, 2025',
     ratio: '3 / 2',
     media: [
-      film('../prototype/assets/video/pcell-full.mp4', 'Responsive point cloud', 'work-media/pcell-gesture.jpg'),
-      still('work-media/pcell-specimen.jpg', 'Typeface specimen')
+      still('work-media/pcell-specimen.jpg', 'Typeface specimen'),
+      film('../prototype/assets/video/pcell-full.mp4', 'Responsive point cloud', 'work-media/pcell-gesture.jpg')
     ]
   },
   {
