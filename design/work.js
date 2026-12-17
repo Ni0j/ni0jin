@@ -91,7 +91,7 @@ const selectedWork = [
   {
     ...existing['the-one'],
     subtitle: 'Publication, 2026',
-    media: existing['the-one'].media.filter(asset => asset.type === 'image')
+    media: [2, 1, 3].map(index => existing['the-one'].media[index])
   }
 ];
 
