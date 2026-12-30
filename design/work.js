@@ -9,7 +9,7 @@ existing.showreel = {
 existing.eclipse = {
   id: 'eclipse',
   title: 'skymap',
-  media: [{ ...still('work-media/solar-eclipse.jpg', 'Solar Eclipse'), width: 1600, height: 2400 }]
+  media: [{ ...still('work-media/solar-eclipse.jpg?v=2', 'Solar Eclipse'), width: 1600, height: 2400 }]
 };
 
 function selectWork(id, title, lead = [], ratio) {
