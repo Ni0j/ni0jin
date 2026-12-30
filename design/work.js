@@ -1,11 +1,15 @@
 const still = (src, label) => ({ src, label, type: 'image' });
 const film = (src, label, poster) => ({ src, label, poster, type: 'video' });
 const existing = Object.fromEntries(window.PROJECTS.map(project => [project.id, project]));
-existing.knowaboutme = {
-  id: 'knowaboutme',
-  title: 'knowaboutme.com',
-  website: 'https://niojin.com/',
-  media: [film('../newwoorklist/knowaboutme.com.mp4', 'Website recording', 'work-media/knowaboutme.jpg')]
+existing.showreel = {
+  id: 'showreel',
+  title: 'Showreel',
+  media: [film('../videos/landing.1.mp4', 'Showreel', '../videos/landing.1_mobile_poster.png')]
+};
+existing.eclipse = {
+  id: 'eclipse',
+  title: 'skymap',
+  media: [{ ...still('work-media/solar-eclipse.jpg', 'Solar Eclipse'), width: 1600, height: 2400 }]
 };
 
 function selectWork(id, title, lead = [], ratio) {
@@ -246,7 +250,8 @@ if (work.classList.contains('play-field')) {
     ['prototypes', 0, 'Pre:no:post', 'https://ni0j.github.io/prenopost/'],
     ['music', 6, 'Klepto'],
     ['music', 0, 'GALA'],
-    ['knowaboutme', 0, existing.knowaboutme.title, existing.knowaboutme.website],
+    ['showreel', 0, existing.showreel.title],
+    ['eclipse', 0, existing.eclipse.title],
     ['music', 7, 'Deep Learning'],
     ['music', 1, 'Zombie'],
     ['music', 3, 'KOCAINE CASTLE'],
